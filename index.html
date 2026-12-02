@@ -3,87 +3,76 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Álbum de Fotos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nosso álbum</title>
 
-  <!-- Fontes bonitas do Google Fonts (precisa de internet para carregar) -->
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Figtree:wght@400;500;600&display=swap">
+  <!-- Fontes (precisa de internet). Carregam "em segundo plano": se a internet estiver lenta, a página abre mesmo assim. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Figtree:wght@400;500;600&display=swap">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Figtree:wght@400;500;600&display=swap">
+  </noscript>
 
-  <!-- Aqui conectamos o arquivo de estilo (cores, fontes, tamanhos) -->
+  <!-- Estilo (cores, tamanhos, efeitos) -->
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="duplo">
 
-  <!-- ============ TOPO DA PÁGINA ============ -->
-  <header>
-    <!-- Coração em degradê. O "gradiente-coracao" também é usado pelos corações entre as fotos -->
-    <svg class="coracao" viewBox="0 0 24 24" aria-hidden="true">
-      <defs>
-        <linearGradient id="gradiente-coracao" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#5b7bff" /> <!-- azul -->
-          <stop offset="1" stop-color="#a24dff" /> <!-- roxo -->
-        </linearGradient>
-      </defs>
-      <path fill="url(#gradiente-coracao)"
-        d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2.1 0 3.4 1.1 4.2 2.4.3.5.9.5 1.2 0C12.2 6.1 13.9 5 16 5c3.4 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z" />
-    </svg>
+  <!--
+    ATENÇÃO: você NÃO precisa mexer neste arquivo.
+    Para trocar título, fotos e textos, edite apenas o início do arquivo script.js
+    (o passo a passo está no README.md).
+  -->
 
-    <!-- contenteditable: dá para clicar e trocar o título direto na página -->
-    <h1 id="titulo" contenteditable="true" spellcheck="false">Álbum de Fotos</h1>
+  <!-- Faixas pretas de cinema, em cima e embaixo -->
+  <div class="faixa faixa-cima"></div>
+  <div class="faixa faixa-baixo"></div>
 
-    <p class="frase">A cada lugar visitado, sua história fica registrada.</p>
+  <!-- A "câmera": ela se aproxima devagar do livro, como num filme -->
+  <div class="camera" id="camera">
+    <main class="palco" id="palco">
+      <!-- O LIVRO: o script.js cria as páginas aqui dentro, sozinho -->
+      <div class="livro" id="livro"></div>
+    </main>
+  </div>
 
-    <div class="barra">
-      <button class="botao-principal" id="botao-adicionar" disabled>Guardar um momento</button>
-      <span class="contador" id="contador"></span>
+  <!-- Texto "Páginas 1 e 2" no alto da tela -->
+  <span class="indicador" id="indicador"></span>
+
+  <!-- Controles: recomeçar, voltar, pausar/continuar e avançar -->
+  <nav class="controles" id="controles">
+    <button class="seta" id="reiniciar" aria-label="Rever do início" title="Rever do início">⟲</button>
+    <button class="seta" id="anterior" aria-label="Página anterior">‹</button>
+    <button class="seta grande" id="tocar" aria-label="Pausar ou continuar">❚❚</button>
+    <button class="seta" id="proximo" aria-label="Próxima página">›</button>
+  </nav>
+
+  <!-- ABERTURA: tela escura com o título aparecendo (os textos vêm do script.js) -->
+  <section class="intro pronto" id="intro">
+    <div class="intro-texto">
+      <p class="intro-linha l1">Era uma vez…</p>
+      <h1 class="intro-titulo l2" id="intro-titulo">Nosso álbum</h1>
+      <p class="intro-linha l3">Cada lugar guarda um pedaço da nossa história.</p>
     </div>
-    <p class="status" id="status" role="status" aria-live="polite">Carregando álbum...</p>
-  </header>
+    <button class="pular" id="pular">Pular ›</button>
+  </section>
 
-  <!-- ============ LISTA DE LEMBRANÇAS ============ -->
-  <!-- Esta área começa vazia. O arquivo script.js preenche com as fotos. -->
-  <main id="lista"></main>
-
-  <!-- ============ JANELA PARA ADICIONAR / EDITAR ============ -->
-  <dialog id="janela">
-    <form id="formulario" method="dialog">
-      <h2 class="titulo-janela" id="titulo-janela">Fotos Armazenadas</h2>
-
-      <div class="linha">
-        <label>Data
-          <input type="date" id="campo-data" required>
-        </label>
-        <label>Local
-          <input id="campo-local" placeholder="Onde vocês estavam? Ex.: Gramado" required maxlength="80">
-        </label>
-      </div>
-
-      <label>Mini local
-        <input id="campo-mini" placeholder="O cantinho exato. Ex.: o mirante, o café da esquina…" maxlength="80">
-      </label>
-
-      <label>Foto
-        <input type="file" id="campo-foto" accept="image/*">
-      </label>
-      <img id="previa" alt="Pré-visualização da foto">
-
-      <label>Nossa história desse dia
-        <textarea id="campo-texto"
-          placeholder="O que vocês viveram, riram e sentiram? Escreva o que não querem esquecer…"></textarea>
-      </label>
-
-      <p class="erro" id="erro" role="alert"></p>
-
+  <!-- CRÉDITOS FINAIS: lista de lugares subindo, como no fim de um filme -->
+  <section class="creditos" id="creditos">
+    <div class="rolagem" id="rolagem"></div>
+    <div class="creditos-fim" id="creditos-fim">
+      <h2>Fim</h2>
       <div class="botoes">
-        <button type="button" class="botao-secundario" id="botao-cancelar">Cancelar</button>
-        <button type="submit" class="botao-principal">Guardar</button>
+        <button class="botao-secundario claro" id="rever">Rever o filme</button>
+        <button class="botao-principal" id="folhear">Folhear o álbum</button>
       </div>
-    </form>
-  </dialog>
+    </div>
+  </section>
 
-  <!-- Aqui conectamos o arquivo com a lógica (adicionar, editar, excluir) -->
   <script src="script.js"></script>
 </body>
 
