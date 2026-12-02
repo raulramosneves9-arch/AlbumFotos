@@ -1084,6 +1084,7 @@ textarea:focus-visible {
 
 .folha {
   will-change: transform;
+  transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
 }
 

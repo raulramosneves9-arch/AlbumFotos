@@ -17,6 +17,7 @@ const CONFIG = {
   titulo: "Nosso álbum",                                    // título na capa e na abertura
   frase: "Cada lugar guarda um pedaço da nossa história.",  // frase da capa e da abertura
   introAbertura: "Era uma vez…",                            // primeira frase da abertura
+  dataInicio: "2025-11-15",                                 // data em que sua história começou (ANO-MÊS-DIA)
   mensagemFinal: "Com amor,\npara sempre.",                 // texto da contracapa (\n = quebra de linha)
   subtituloCreditos: "uma história de amor",                // subtítulo dos créditos finais
   mensagemCreditos: "Com todo o amor do mundo",             // última frase dos créditos
@@ -158,6 +159,8 @@ function htmlDedicatoria() {
   return ICONE_CORACAO + '<h2>Este álbum guarda</h2>' +
     '<p class="numero">' + total + '</p>' +
     '<p>' + (total === 1 ? "momento" : "momentos") + ' só nossos</p>' +
+    (CONFIG.dataInicio
+      ? '<p class="periodo">desde ' + proteger(formatarData(CONFIG.dataInicio)) + '</p>' : '') +
     (total > 1 && primeira && ultima
       ? '<p class="periodo">de ' + proteger(formatarData(primeira)) + '<br>até ' + proteger(formatarData(ultima)) + '</p>' : '');
 }
